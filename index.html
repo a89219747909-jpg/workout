@@ -3,31 +3,31 @@
 <head>
 <meta charset="utf-8">
 <title>Lift Log</title>
-<meta name="claude:search" content="A workout tracker for the gym: log exercises and sets with weight and reps, browse past sessions and watch strength grow on a chart per exercise. Bold streetwear-style look with a giant display font, hot orange-red blocks, rounded cards and a floating pill tab bar. Similar to a workout log or lifting diary app, installable as a PWA.">
+<meta name="claude:search" content="A workout tracker for the gym: log exercises and sets with weight and reps, browse past sessions and watch strength grow on a chart per exercise. Soft minimalist look in periwinkle blue and white, with airy rounded cards, thin numbers, delicate line icons and a white tab bar. Similar to a workout log or lifting diary app, installable as a PWA.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ff3b1f">
+<meta name="theme-color" content="#8db2f6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lift Log">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter+Tight:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0f0f11);--ink:light-dark(#111,#f3f1ec);--mute:light-dark(#6b6a66,#8d8c88);--card:light-dark(#fff,#1a1a1d);--line:light-dark(#e6e3dc,#2a2a2e);--hot:#ff3b1f;--lil:light-dark(#d9ccff,#5b4bb0);--lilink:light-dark(#2a1c6e,#efeaff);--soft:light-dark(#ece9e2,#242428)}
+:root{color-scheme:light dark;--bg:light-dark(#eef3fd,#0e1426);--ink:light-dark(#2d3b6b,#e4ebff);--mute:light-dark(#8e9cc4,#7f8db5);--card:light-dark(#fff,#18213d);--line:light-dark(#e1e8f8,#26304f);--hot:#5b8def;--blue:light-dark(#5b8def,#86a9f5);--pink:#f2a0b5;--lil:light-dark(#dfe7fc,#243159);--lilink:light-dark(#3d5bb8,#c9d7ff);--soft:light-dark(#eaf0fd,#202a4a);--sh:0 10px 30px light-dark(rgba(91,141,239,.13),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-h1,h2,h3,.disp{font-family:Unbounded,"Inter Tight",sans-serif;margin:0;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3,.disp{font-family:Nunito,sans-serif;margin:0;line-height:1.1;font-weight:700}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:0 20px;font-weight:700;transition:transform .12s}
-button:active{transform:scale(.96)}
-input,textarea{font-size:16px;background:var(--soft);border:2px solid transparent;border-radius:16px;min-height:48px;padding:10px 14px;width:100%}
-input:focus,textarea:focus{border-color:var(--ink);outline:none;background:var(--card)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:0 20px;font-weight:700;transition:transform .12s,box-shadow .2s}
+button:active{transform:scale(.97)}
+input,textarea{font-size:16px;background:var(--soft);border:1.5px solid transparent;border-radius:14px;min-height:48px;padding:10px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--blue);outline:none;background:var(--card)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.pri{background:var(--ink);color:var(--bg)}.hotb{background:var(--hot);color:#fff}.ghost{background:var(--soft);color:var(--ink)}.warn{background:transparent;color:var(--hot)}
-.card{background:var(--card);border-radius:28px;padding:18px;margin:12px 0}
+.pri,.hotb{background:linear-gradient(135deg,#6f9cf2,#5b84e8);color:#fff;box-shadow:0 8px 20px rgba(91,141,239,.35)}.ghost{background:var(--soft);color:var(--blue)}.warn{background:transparent;color:#e0607e}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
 .mute{color:var(--mute);font-size:14px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -36,37 +36,42 @@ input:focus,textarea:focus{border-color:var(--ink);outline:none;background:var(-
 <body>
 
 <style>
-header{padding:22px 0 8px}
+header{position:relative;padding:22px 0 0;color:#fff;background:linear-gradient(160deg,#8db2f6 0%,#6a97ef 60%,#5b88e8 100%);border-radius:0 0 34px 34px;overflow:hidden;margin-bottom:-56px;padding-bottom:76px}
+header svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{position:relative}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-family:Unbounded,sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
-.brand i{width:12px;height:12px;border-radius:50%;background:var(--hot);display:inline-block}
-.dt{font-size:14px;color:var(--mute);font-weight:500}
-header h1{font-size:clamp(44px,13vw,76px);margin:18px 0 16px;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
-.stats div{border-radius:24px;padding:14px 14px 12px;background:var(--card)}
-.stats div:first-child{background:var(--hot);color:#fff}
-.stats div:nth-child(2){background:var(--lil);color:var(--lilink)}
-.stats b{display:block;font-family:Unbounded,sans-serif;font-size:30px;font-weight:800;line-height:1}
-.stats span{font-size:13px;font-weight:500;opacity:.85}
+.brand{font-weight:800;font-size:15px;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;border:2px solid #fff;display:inline-block}
+.dt{font-size:14px;opacity:.85}
+header h1{font-size:clamp(40px,11vw,60px);font-weight:300;margin:18px 0 6px;letter-spacing:-.01em}
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px 6px;color:var(--ink)}
+.stats div{text-align:center;padding:0 6px}
+.stats div+div{border-inline-start:1px solid var(--line)}
+.stats svg{width:22px;height:22px;color:var(--blue);display:block;margin:0 auto 4px}
+.stats b{display:block;font-size:28px;font-weight:300;line-height:1.1;color:var(--blue)}
+.stats span{font-size:12px;color:var(--mute)}
 </style>
 <header>
+  <svg class="arcs" viewBox="0 0 400 260" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"><circle cx="40" cy="-20" r="90"/><path d="M-20 230 C 120 150 260 300 420 170"/><circle cx="380" cy="60" r="3" fill="#fff"/><circle cx="300" cy="30" r="2" fill="#fff"/><path d="M330 20 l4 4 m0 -4 l-4 4"/></svg>
   <div class="wrap">
     <div class="top"><div class="brand"><i></i>LIFT LOG</div><div class="dt" id="today"></div></div>
     <h1 id="hTitle">Workout</h1>
-    <div class="stats">
-      <div><b id="sWeek">0</b><span>this week</span></div>
-      <div><b id="sTotal">0</b><span>sessions</span></div>
-      <div><b id="sVol">0</b><span>tonnes lifted</span></div>
-    </div>
   </div>
 </header>
+<div class="wrap">
+  <div class="stats">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><b id="sWeek">0</b><span>this week</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><b id="sTotal">0</b><span>sessions</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 20V12M12 20V5M18 20v-9"/></svg><b id="sVol">0</b><span>tonnes lifted</span></div>
+  </div>
+</div>
 
 <style>
 .ex h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.prev{font-size:13px;color:var(--mute);margin:6px 0 12px;display:inline-block;background:var(--soft);border-radius:999px;padding:4px 12px}
+.prev{font-size:13px;color:var(--blue);margin:6px 0 12px;display:inline-block;background:var(--soft);border-radius:999px;padding:4px 12px}
 .set,.lbl{display:grid;grid-template-columns:30px minmax(0,1fr) 16px minmax(0,1fr) 44px;gap:8px;align-items:center}
 .set{margin:8px 0}
-.set .n{font-family:Unbounded,sans-serif;font-weight:800;color:var(--hot);text-align:center}
+.set .n{font-weight:300;font-size:20px;color:var(--blue);text-align:center}
 .set .x{text-align:center;color:var(--mute)}
 .set input{text-align:center;font-weight:700;font-size:18px}
 .lbl{font-size:12px;color:var(--mute);text-align:center;text-transform:uppercase;letter-spacing:.04em}
@@ -74,12 +79,12 @@ header h1{font-size:clamp(44px,13vw,76px);margin:18px 0 16px;text-transform:uppe
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 140px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom));background:var(--hot);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 30px rgba(255,59,31,.35);display:flex;gap:8px;align-items:center;z-index:5}
-.timer button{background:rgba(255,255,255,.22);color:#fff;min-height:40px;padding:0 14px;font-family:"Inter Tight",sans-serif;font-size:15px}
+.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom));background:var(--hot);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;font-weight:800;font-size:22px;box-shadow:0 10px 30px rgba(91,141,239,.4);display:flex;gap:8px;align-items:center;z-index:5}
+.timer button{background:rgba(255,255,255,.22);color:#fff;min-height:40px;padding:0 14px;font-size:15px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.chip{background:var(--card);color:var(--ink);font-weight:600;min-height:42px;padding:0 16px;border:1.5px solid var(--line)}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.empty{text-align:center;padding:30px 16px;color:var(--mute);border:2px dashed var(--line);border-radius:28px;margin:12px 0}
+.chip{background:var(--card);color:var(--ink);font-weight:600;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 6px 16px rgba(91,141,239,.35)}
+.empty{text-align:center;padding:30px 16px;color:var(--mute);border:1.5px dashed light-dark(#c9d6f6,#33406a);border-radius:22px;margin:14px 0}
 </style>
 <main class="wrap">
 <section id="v-work">
@@ -131,30 +136,30 @@ header h1{font-size:clamp(44px,13vw,76px);margin:18px 0 16px;text-transform:uppe
 
 <style>
 .recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-.recs div{background:var(--card);border-radius:24px;padding:14px 16px}
-.recs div:first-child{background:var(--ink);color:var(--bg)}
+.recs div{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--sh)}
+.recs div:first-child{background:linear-gradient(140deg,#8db2f6,#5b88e8);color:#fff}
 .recs div:first-child span{color:inherit;opacity:.7}
-.recs b{display:block;font-family:Unbounded,sans-serif;font-size:26px;font-weight:800;line-height:1.1}
+.recs b{display:block;font-size:28px;font-weight:300;line-height:1.1;color:var(--blue)}
+.recs div:first-child b{color:#fff}
 .recs span{font-size:13px;color:var(--mute)}
 .hw h3{font-size:17px}
 .hw .meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tags span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.tags span{background:var(--soft);color:var(--blue);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
 .hw ul{margin:10px 0 0;padding:0;list-style:none}
 .hw li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
 .hw li span:last-child{color:var(--mute);text-align:end}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 24px));background:light-dark(rgba(17,17,17,.92),rgba(243,241,236,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;z-index:4;box-shadow:0 12px 32px rgba(0,0,0,.22)}
-nav button{background:transparent;color:light-dark(#bdbbb5,#55544f);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;min-height:52px;padding:0 8px}
-nav button svg{width:20px;height:20px;flex:none}
-nav button.on{background:var(--hot);color:#fff}
-.pb{display:inline-block;background:var(--hot);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-inline-start:6px;text-transform:uppercase}
-@media(max-width:380px){nav button span{display:none}}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;z-index:4;box-shadow:0 -8px 30px light-dark(rgba(91,141,239,.14),rgba(0,0,0,.4))}
+nav button{background:transparent;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;min-height:56px;padding:4px;border-radius:18px}
+nav button svg{width:22px;height:22px;flex:none}
+nav button.on{background:var(--soft);color:var(--blue)}
+.pb{display:inline-block;background:var(--pink);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-inline-start:6px;text-transform:uppercase}
 </style>
 <div class="timer" id="timer" hidden><span id="tLeft">1:30</span><button id="tPlus">+30s</button><button id="tStop" aria-label="Stop timer">✕</button></div>
 <nav>
-  <button data-v="work" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span>Workout</span></button>
-  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>History</span></button>
-  <button data-v="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg><span>Progress</span></button>
+  <button data-v="work" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span>Workout</span></button>
+  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>History</span></button>
+  <button data-v="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg><span>Progress</span></button>
 </nav>
 
 <script>
@@ -320,17 +325,17 @@ function draw(){const W=svg.clientWidth||320,H=240,pts=pickEx?series(pickEx):[];
   if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="14">No data yet</text>`;return}
   const f=METRICS[metric][1],vals=pts.map(p=>f(p.sets));let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo){hi+=1;lo=Math.max(0,lo-1)}const pad=(hi-lo)*.15;lo=Math.max(0,lo-pad);hi+=pad;
   const L=44,R=16,T=18,B=28,x=i=>pts.length===1?(L+W-R)/2:L+i*(W-L-R)/(pts.length-1),y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
-  let g='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b1f" stop-opacity="0"/></linearGradient></defs>';
-  for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 5"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v)}</text>`}
+  let g='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8def" stop-opacity=".35"/><stop offset="1" stop-color="#5b8def" stop-opacity="0"/></linearGradient></defs>';
+  for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" /><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v)}</text>`}
   const step=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((W-L-R)/70))));
   pts.forEach((p,i)=>{if(i%step===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(fShort(p.date))}</text>`});
   const line=vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
   const area=line+`L${x(vals.length-1)} ${H-B}L${x(0)} ${H-B}Z`;
   const mi=vals.indexOf(Math.max(...vals));
-  g+=`<path d="${area}" fill="url(#gf)"/><path d="${line}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-  g+=vals.map((v,i)=>i===mi?'':`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--ink)"/>`).join('');
-  g+=`<circle cx="${x(mi)}" cy="${y(vals[mi])}" r="8" fill="#ff3b1f" stroke="var(--card)" stroke-width="3"/>`;
-  const tx=Math.min(Math.max(x(mi),L+30),W-R-30);g+=`<text x="${tx}" y="${Math.max(y(vals[mi])-14,T)}" text-anchor="middle" font-size="13" font-weight="800" font-family="Unbounded,sans-serif" fill="#ff3b1f">${fmt(vals[mi])}</text>`;
+  g+=`<path d="${area}" fill="url(#gf)"/><path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=vals.map((v,i)=>i===mi?'':`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/>`).join('');
+  g+=`<circle cx="${x(mi)}" cy="${y(vals[mi])}" r="8" fill="#f2a0b5" stroke="var(--card)" stroke-width="3"/>`;
+  const tx=Math.min(Math.max(x(mi),L+30),W-R-30);g+=`<text x="${tx}" y="${Math.max(y(vals[mi])-14,T)}" text-anchor="middle" font-size="13" font-weight="800" fill="#e0809a">${fmt(vals[mi])}</text>`;
   svg.innerHTML=g}
 const ro=new ResizeObserver(()=>{if(tab==='prog')draw()});ro.observe(svg);
 
