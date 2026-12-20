@@ -439,6 +439,14 @@ async function drop(id){pending.set=pending.set.filter(x=>x!==id);pending.del=[.
       workouts=[...remote.values()];store();for(const w of workouts)if(pending.set.includes(w.id))push(w);for(const d of [...pending.del])drop(d)}
     else{workouts=[...remote.values()];store()}render()},()=>{})}catch{}})();
 
+/* ---------- entries Claude adds via log.json in the repo ---------- */
+let ignored=LS.get('gym.ignored',[]);
+async function pullLog(){try{const r=await fetch('log.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const list=await r.json();if(!Array.isArray(list))return;
+  let added=0,changed=0;for(const w of list){if(!w||!w.id||!w.date||ignored.includes(w.id)||!(Array.isArray(w.ex)||isAct(w)))continue;const v={...w,src:'claude'};
+    const i=workouts.findIndex(x=>x.id===w.id);if(i<0){workouts.push(v);push(v);added++}else if(workouts[i].src==='claude'&&JSON.stringify(workouts[i])!==JSON.stringify(v)){workouts[i]=v;push(v);changed++}}
+  if(added||changed){store();render();$('saveMsg').textContent=`Synced from Claude: ${added} new${changed?', '+changed+' updated':''} 💙`}}catch{}}
+pullLog();addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullLog()});
+
 /* ---------- tabs ---------- */
 const TITLES={today:'Today',lib:'Exercises',prog:'Progress',hist:'History'};
 function show(v){tab=v;for(const k in TITLES)$('v-'+k).hidden=k!==v;
@@ -534,7 +542,7 @@ function renderHist(){const isDemo=!workouts.length;$('demoNote').hidden=!isDemo
 $('histList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.closest('.hw').dataset.id,w=data().find(x=>x.id===id);
   if(b.dataset.act==='open'){openId=id;armDel=null}
   if(b.dataset.act==='rep'){draft={date:today(),ex:[]};const h=history();w.ex.forEach(e=>{const d=exOf(e);if(d)addEx(d.id,nextFor(d,h))});saveDraft();show('today');return}
-  if(b.dataset.act==='del'){if(armDel!==id){armDel=id}else{workouts=workouts.filter(x=>x.id!==id);store();drop(id);armDel=null;openId=null}}
+  if(b.dataset.act==='del'){if(armDel!==id){armDel=id}else{workouts=workouts.filter(x=>x.id!==id);if(w&&w.src==='claude'){ignored.push(id);LS.set('gym.ignored',ignored)}store();drop(id);armDel=null;openId=null}}
   renderHist();stats()});
 $('bandsSave').addEventListener('click',()=>{const l=$('bandsTxt').value.split('\n').map(s=>s.trim()).filter(Boolean);if(l.length){bands=l;LS.set('gym.bands',bands);$('bkMsg').textContent='Bands saved.';render()}});
 $('copy').addEventListener('click',async()=>{const t=JSON.stringify({v:2,bands,workouts});try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='Copied '+workouts.length+' entries.'}catch{$('impTxt').value=t;$('impTxt').select();$('bkMsg').textContent='Clipboard unavailable — your data is in the box above, copy it manually.'}});
