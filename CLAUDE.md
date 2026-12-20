@@ -19,7 +19,7 @@ Strength workout:
   {"id":"goblet","name":"Гоблет-присед","sets":[{"w":8,"r":10},{"w":8,"r":10}]}
 ]}
 ```
-Sets: `{"r":reps}` for reps exercises, `{"t":seconds}` for holds, `{"w":kg,"r":reps}` for dumbbell work (kg per dumbbell). Per-side exercises log the count for one side.
+Sets: `{"r":reps}` for reps exercises, `{"t":seconds}` for holds, `{"w":kg,"r":reps}` for dumbbell work (kg per dumbbell). Any reps exercise can also carry a dumbbell: `{"w":kg,"r":reps}`. Per-side exercises log the count for one side.
 Bands (pull-ups): `"Сильная"`, `"Слабая"` or `"Без резинки"`. `name` must match the library name exactly.
 
 Bike / climbing:
