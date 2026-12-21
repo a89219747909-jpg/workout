@@ -159,6 +159,9 @@ header h1{font-size:clamp(40px,11vw,60px);font-weight:300;margin:18px 0 6px}
     <button id="share" class="pri" style="width:100%">Copy summary for Claude</button>
     <textarea id="shareTxt" rows="5" readonly hidden style="margin-top:10px"></textarea>
     <p id="shareMsg" class="mute"></p>
+    <button id="syncNow" class="ghost" style="width:100%;margin-top:6px">Get entries Claude logged for me</button>
+    <p id="syncMsg" class="mute"></p>
+    <p class="mute" style="font-size:12px;margin:0">App version 10</p>
   </div>
   <p id="demoNote" class="mute" hidden>Sample data — it disappears once you save your first workout.</p>
   <div id="histList"></div>
@@ -441,10 +444,12 @@ async function drop(id){pending.set=pending.set.filter(x=>x!==id);pending.del=[.
 
 /* ---------- entries Claude adds via log.json in the repo ---------- */
 let ignored=LS.get('gym.ignored',[]);
-async function pullLog(){try{const r=await fetch('log.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const list=await r.json();if(!Array.isArray(list))return;
+async function pullLog(manual){try{const r=await fetch('log.json?t='+Date.now(),{cache:'no-store'});if(!r.ok){if(manual)$('syncMsg').textContent='No log from Claude found on this site.';return}const list=await r.json();if(!Array.isArray(list))return;
   let added=0,changed=0;for(const w of list){if(!w||!w.id||!w.date||ignored.includes(w.id)||!(Array.isArray(w.ex)||isAct(w)))continue;const v={...w,src:'claude'};
     const i=workouts.findIndex(x=>x.id===w.id);if(i<0){workouts.push(v);push(v);added++}else if(workouts[i].src==='claude'&&JSON.stringify(workouts[i])!==JSON.stringify(v)){workouts[i]=v;push(v);changed++}}
-  if(added||changed){store();render();$('saveMsg').textContent=`Synced from Claude: ${added} new${changed?', '+changed+' updated':''} 💙`}}catch{}}
+  const m=added||changed?`Synced from Claude: ${added} new${changed?', '+changed+' updated':''} 💙`:'Up to date — nothing new from Claude.';
+  if(added||changed){store();render();$('saveMsg').textContent=m}if(manual)$('syncMsg').textContent=m}catch{if(manual)$('syncMsg').textContent='Couldn’t reach the site — check your connection.'}}
+$('syncNow').addEventListener('click',()=>{$('syncMsg').textContent='Checking…';pullLog(true)});
 pullLog();addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullLog()});
 
 /* ---------- tabs ---------- */
