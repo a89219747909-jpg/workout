@@ -20,6 +20,7 @@ Strength workout:
 ]}
 ```
 Sets: `{"r":reps}` for reps exercises, `{"t":seconds}` for holds, `{"w":kg,"r":reps}` for dumbbell work (kg per dumbbell). Any reps exercise can also carry a dumbbell: `{"w":kg,"r":reps}`. Per-side exercises log the count for one side.
+Her heaviest dumbbell is 12 kg — never suggest more than that.
 Bands (pull-ups): `"Сильная"`, `"Слабая"` or `"Без резинки"`. `name` must match the library name exactly.
 
 Bike / climbing:

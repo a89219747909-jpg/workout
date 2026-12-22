@@ -161,7 +161,7 @@ header h1{font-size:clamp(40px,11vw,60px);font-weight:300;margin:18px 0 6px}
     <p id="shareMsg" class="mute"></p>
     <button id="syncNow" class="ghost" style="width:100%;margin-top:6px">Get entries Claude logged for me</button>
     <p id="syncMsg" class="mute"></p>
-    <p class="mute" style="font-size:12px;margin:0">App version 11</p>
+    <p class="mute" style="font-size:12px;margin:0">App version 12</p>
   </div>
   <p id="demoNote" class="mute" hidden>Sample data — it disappears once you save your first workout.</p>
   <div id="histList"></div>
@@ -170,6 +170,8 @@ header h1{font-size:clamp(40px,11vw,60px);font-weight:300;margin:18px 0 6px}
     <p class="mute">Your resistance bands, from strongest (most help) to weakest — one per line.</p>
     <textarea id="bandsTxt" rows="3"></textarea>
     <button id="bandsSave" class="ghost sm" style="margin-top:8px">Save bands</button>
+    <p class="mute" style="margin-top:18px">Heaviest dumbbell you have, kg — the plan never suggests more.</p>
+    <div class="row"><input id="maxKg" inputmode="decimal" aria-label="Heaviest dumbbell, kg"><button id="maxKgSave" class="ghost sm" style="flex:0 0 auto">Save</button></div>
     <p class="mute" style="margin-top:18px">Backup: copy all data to keep it safe or move it to another device. To restore, paste it below and tap Import.</p>
     <div class="row"><button id="copy" class="ghost">Copy data</button><button id="imp" class="ghost">Import</button></div>
     <textarea id="impTxt" rows="3" placeholder="Paste your copied data here" style="margin-top:10px"></textarea>
@@ -360,6 +362,7 @@ const NOBAND='Без резинки';
 let workouts=LS.get('gym.workouts',[]);
 let pending=LS.get('gym.pending',{set:[],del:[]});
 let bands=LS.get('gym.bands',['Сильная','Слабая']);
+let maxKg=LS.get('gym.maxKg',12);
 let draft=LS.get('gym.draft',null)||{date:today(),ex:[]};
 if(draft.ex)draft.ex.forEach(e=>e.sets.forEach(s=>{if(s.v===undefined)s.v=s.r??''}));
 let tab='today',pickEx=null,metric=null,openId=null,armDel=null,swaps={},act=null;
@@ -399,7 +402,7 @@ function nextFor(d,hist){const last=(hist.ex[d.id]||[])[0];const[lo,hi]=d.rg;
   const vs=last.sets.map(s=>val(d,s)),n=last.sets.length,top=vs.length>=2&&vs.every(v=>v>=hi),mn=Math.min(...vs);
   const r={n:Math.max(2,Math.min(3,n)),v:mn,band:d.band?(last.band||bands[0]):undefined,note:''};
   if(d.t==='w'||(d.t==='r'&&last.sets.some(s=>num(s.w)>0))){const w=Math.max(...last.sets.map(s=>num(s.w)));r.w=w;
-    if(top){if(n<3){r.n=3;r.v=lo+1;r.note='Add a 3rd set'}else{r.w=w+1;r.v=lo;r.note='+1 kg'}}else r.v=Math.min(hi,mn+1);return r}
+    if(top){if(n<3){r.n=3;r.v=lo+1;r.note='Add a 3rd set'}else if(w+1<=maxKg){r.w=w+1;r.v=lo;r.note='+1 kg'}else{r.w=Math.min(w,maxKg);r.v=mn+1;r.note=mn+1>hi+3?'Max weight — lower for 3 seconds':'Max weight — add a rep'}}else r.v=Math.min(hi,mn+1);return r}
   if(d.t==='t'){if(top&&n<3){r.n=3;r.note='Add a 3rd set'}else r.v=Math.ceil((mn+5)/5)*5;return r}
   if(!top){r.v=Math.min(hi,mn+1);return r}
   if(n<3){r.n=3;r.v=Math.max(lo,hi-2);r.note='Add a 3rd set';return r}
@@ -548,7 +551,8 @@ function renderHist(){const isDemo=!workouts.length;$('demoNote').hidden=!isDemo
     ${openId===w.id?`<ul>${w.ex.map(e=>`<li><span>${esc(e.name)}${e.band?' · '+esc(e.band):''}</span><span>${e.sets.map(s=>esc(setTxt(exOf(e),s))).join(', ')}</span></li>`).join('')}</ul>
     <div class="row" style="margin-top:12px"><button class="ghost" data-act="rep">Repeat</button>${isDemo?'':`<button class="warn" data-act="del">${armDel===w.id?'Sure? Delete':'Delete'}</button>`}</div>`
     :`<button class="ghost" data-act="open" style="margin-top:12px;width:100%">Details</button>`}</div>`}).join('');
-  if(document.activeElement!==$('bandsTxt'))$('bandsTxt').value=bands.join('\n')}
+  if(document.activeElement!==$('bandsTxt'))$('bandsTxt').value=bands.join('\n');if(document.activeElement!==$('maxKg'))$('maxKg').value=maxKg}
+$('maxKgSave').addEventListener('click',()=>{const v=num($('maxKg').value);if(v>0){maxKg=v;LS.set('gym.maxKg',maxKg);$('bkMsg').textContent='Saved: plan stays at or below '+fmt(v)+' kg.';render()}});
 $('histList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.closest('.hw').dataset.id,w=data().find(x=>x.id===id);
   if(b.dataset.act==='open'){openId=id;armDel=null}
   if(b.dataset.act==='rep'){draft={date:today(),ex:[]};const h=history();w.ex.forEach(e=>{const d=exOf(e);if(d)addEx(d.id,nextFor(d,h))});saveDraft();show('today');return}
@@ -562,7 +566,7 @@ $('imp').addEventListener('click',()=>{try{const o=JSON.parse($('impTxt').value)
 
 /* share with Claude: a readable summary */
 function summary(){const h=history(),now=Date.now(),gs=goalState(h),{items}=plan();const L=[];
-  L.push(`Lift Log — сводка для Claude (${new Date().toLocaleDateString('ru-RU')})`,'Опыт: новичок. Резинки (от толстой к тонкой): '+bands.join(', '),'');
+  L.push(`Lift Log — сводка для Claude (${new Date().toLocaleDateString('ru-RU')})`,'Опыт: новичок. Резинки (от сильной к слабой): '+bands.join(', ')+'. Самая тяжёлая гантель: '+maxKg+' кг','');
   L.push('ЦЕЛИ:');gs.forEach(g=>L.push(`- ${g.n}: шаг ${g.k}/${g.st.length}; ${g.k>=g.st.length?'достигнута':'следующий: '+g.st[g.k].t}`));
   L.push('','ГРУППЫ МЫШЦ (последняя нагрузка):');Object.keys(G).forEach(g=>{const t=h.grp[g];L.push(`- ${G[g].n}: ${t?Math.floor((now-t)/864e5)+' дн. назад':'ещё не было'}`)});
   L.push('','ПЛАН НА СЕГОДНЯ ОТ ПРИЛОЖЕНИЯ:');if(!items.length)L.push('- день отдыха');items.forEach(it=>L.push(`- ${it.d.n}: ${rxText(it.d,it.r)}${it.r.note?' ('+it.r.note+')':''}`));
