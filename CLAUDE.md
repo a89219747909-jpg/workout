@@ -58,6 +58,7 @@ If she names an exercise that isn't in the library, ask whether to add it to the
 | `calf` | Подъём на носок на одной ноге | knees | reps · per side |
 | `seatlift` | Подъём прямой ноги сидя с отведением | knees | reps · per side |
 | `rdl` | Румынская тяга с гантелями | glutes | kg + reps |
+| `slrdl` | Румынская тяга на одной ноге с опорой на стену | glutes | kg + reps · per side |
 | `bridge` | Ягодичный мостик с гантелью | glutes | kg + reps |
 | `copen` | Боковая планка с опорой на верхнюю ногу | inner | seconds · per side |
 | `cossack` | Cossack squat | inner | reps · per side |
